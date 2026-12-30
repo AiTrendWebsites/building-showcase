@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #080a10;
+    color: #f5f2ed;
+    font-family: 'Jost', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: #e2c590;
+  }
+
+  ::selection {
+    background: rgba(226, 197, 144, 0.28);
+    color: #ffffff;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 1px solid #e2c590;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Satin hairline borders & subtle top specular catchlight */
+  .hairline-satin {
+    border-color: rgba(245, 242, 237, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 240, 0.08),
+      0 24px 60px rgba(0, 0, 0, 0.62);
+  }
+
+  /* Ultra-delicate inline SVG procedural film grain (~0.028 opacity).
+     Host element must already be positioned (relative/absolute/fixed). */
+  .luxury-grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.028;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  /* Primary champagne button hover specular shimmer */
+  .btn-luxury-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-luxury-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.52) 48%,
+      rgba(255, 248, 232, 0.12) 60%,
+      transparent 78%
+    );
+    transform: translate3d(-135%, 0, 0);
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-luxury-sheen:hover::after,
+  .btn-luxury-sheen:focus-visible::after {
+    transform: translate3d(135%, 0, 0);
+  }
+
+  /* Purely GPU-composited peripheral optical-edge veil during camera transitions
+     (zero backdrop-filter readback over the live WebGL canvas) */
+  .motion-blur-veil {
+    background: radial-gradient(
+      ellipse 68% 64% at 50% 48%,
+      rgba(226, 197, 144, 0) 0%,
+      rgba(226, 197, 144, 0.035) 48%,
+      rgba(14, 24, 44, 0.16) 76%,
+      rgba(5, 9, 18, 0.38) 100%
+    );
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    transition:
+      opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-blur-veil.opacity-90,
+  .motion-blur-veil.opacity-45 {
+    transform: translate3d(0, 0, 0) scale(1.035);
+  }
+}
+
+/* Subtle slow breathing zoom for full-bleed architectural photography */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.075) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+.ken-burns-slow {
+  animation: kenBurnsSlow 24s ease-in-out infinite alternate;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.luxury-ease {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 122, 0.32) transparent;
+}
+.luxury-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.luxury-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.luxury-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 122, 0.32);
+  border-radius: 2px;
+}
+
+.luxury-scroll-x {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.luxury-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(2.3);
+    opacity: 0;
+  }
+}
+
+.pin-pulse {
+  animation: pinPulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Subtle horizontal coastal time toggle track */
+input[type='range'].coastal-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range'].coastal-slider::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(245, 242, 237, 0.42);
+}
+input[type='range'].coastal-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #e2c590;
+  border: 1px solid #080a10;
+  margin-top: -4px;
+  transform: translateZ(0);
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+input[type='range'].coastal-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+input[type='range'].coastal-slider::-moz-range-track {
+  height: 1px;
+  background: rgba(245, 242, 237, 0.42);
+}
+input[type='range'].coastal-slider::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #e2c590;
+  border: 1px solid #080a10;
+}
+
+/* Bare floating icon-only continuous time-of-day environment slider */
+input[type='range'].env-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+input[type='range'].env-slider:focus {
+  outline: none;
+}
+input[type='range'].env-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  background: transparent;
+  border-radius: 9999px;
+}
+input[type='range'].env-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f0dcba;
+  border: 2px solid #091120;
+  box-shadow:
+    0 0 0 1px rgba(245, 242, 237, 0.85),
+    0 2px 10px rgba(0, 0, 0, 0.68);
+  margin-top: -6.5px;
+  transform: translateZ(0);
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+input[type='range'].env-slider:hover::-webkit-slider-thumb,
+input[type='range'].env-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.18);
+  box-shadow:
+    0 0 0 2px rgba(243, 223, 184, 0.9),
+    0 2px 14px rgba(232, 213, 179, 0.42);
+}
+input[type='range'].env-slider::-moz-range-track {
+  height: 3px;
+  background: transparent;
+  border-radius: 9999px;
+}
+input[type='range'].env-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f0dcba;
+  border: 2px solid #091120;
+  box-shadow:
+    0 0 0 1px rgba(245, 242, 237, 0.85),
+    0 2px 10px rgba(0, 0, 0, 0.68);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-pulse,
+  .ken-burns-slow {
+    animation: none !important;
+    transform: none !important;
+  }
+  .btn-luxury-sheen::after,
+  .motion-blur-veil {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

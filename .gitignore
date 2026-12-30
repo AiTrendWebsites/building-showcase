@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Environment & Vercel link state
+.vercel
+.env*
+
+# Editor / OS / local caches
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.log
+.impeccable
+
+# Blender autosave backups & Python bytecode
+*.blend1
+__pycache__
+*.pyc
+
+# Local scratch bundle
+src_bundle.txt
